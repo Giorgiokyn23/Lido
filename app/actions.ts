@@ -45,6 +45,22 @@ function revalidaScheda(beachId: string | null | undefined, completo = false): v
   if (completo) revalidatePath("/[locale]/lido/[id]", "page");
 }
 
+/**
+ * Rigenera la home.
+ *
+ * `revalidatePath("/")` DA SOLO NON BASTA, ed è lo stesso inganno già visto
+ * sulle schede: il middleware di next-intl riscrive «/» nell'indirizzo interno
+ * «/it», e la pagina in cache è registrata sotto quello. Invalidare la radice
+ * lasciava intatta la copia servita davvero — per questo il contatore grande
+ * delle recensioni restava fermo mentre la striscia in basso, che legge dal
+ * browser, si aggiornava subito. Due numeri diversi sulla stessa pagina.
+ */
+function revalidaHome(): void {
+  revalidatePath("/");
+  revalidatePath("/it");
+  revalidatePath("/en");
+}
+
 // hash dell'IP (con salt) per rate-limit senza salvare l'IP in chiaro
 function clientIpHash(): string {
   const h = headers();
@@ -238,7 +254,7 @@ export async function submitReview(
   }
 
   revalidaScheda(beach_id);
-  revalidatePath("/");
+  revalidaHome();
   return { ok: true };
 }
 
@@ -295,7 +311,7 @@ export async function submitReviewNotice(
 export async function signOut(): Promise<void> {
   const supabase = createClient();
   await supabase.auth.signOut();
-  revalidatePath("/");
+  revalidaHome();
 }
 
 // Server Action: invia una segnalazione importante/urgente (coda privata per l'ente).

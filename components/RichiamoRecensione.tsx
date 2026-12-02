@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { PortaAccesso } from "@/components/PortaAccesso";
+import { createClient } from "@/lib/supabase/client";
 
 /**
  * Il pulsante «Lascia una recensione».
@@ -42,6 +43,35 @@ export function RichiamoRecensione({
   const t = useTranslations("accesso");
   const [porta, setPorta] = useState(false);
 
+  /**
+   * CHI È GIÀ ENTRATO NON DEVE VEDERE LA PORTA.
+   *
+   * Questo mancava, ed è il difetto che ha bloccato Francesco la prima sera:
+   * cliccava «Lascia una recensione» da collegato, e si vedeva aprire una
+   * finestra che gli chiedeva di creare un profilo o di accedere. Sceglieva
+   * «ho già un profilo», scriveva la sua email, e riceveva un codice che non
+   * gli serviva — o, al secondo tentativo entro il minuto, sempre lo stesso
+   * errore di troppi invii. Un giro chiuso, su un passaggio che per lui non
+   * aveva nessuna ragione di esistere.
+   *
+   * Si legge nel browser, non sul server: la scheda del bagno è in cache, e
+   * calcolare lassù chi sta guardando la renderebbe dinamica per tutti.
+   * Finché non si sa, il varco resta chiuso — meglio una finestra di troppo a
+   * chi è anonimo che lasciarla comparire a chi è già dentro.
+   */
+  const [collegato, setCollegato] = useState<boolean | null>(null);
+  useEffect(() => {
+    let vivo = true;
+    createClient()
+      .auth.getUser()
+      .then(({ data }) => {
+        if (vivo) setCollegato(!!data.user);
+      });
+    return () => {
+      vivo = false;
+    };
+  }, []);
+
   function vaiAvanti() {
     setPorta(false);
     const bersaglio = document.getElementById(ancora);
@@ -56,6 +86,8 @@ export function RichiamoRecensione({
         className={classe}
         onClick={(e) => {
           if (!GATE_PRIMA_DELLA_RECENSIONE) return;
+          // Già collegato: si va diritti al modulo, senza chiedere niente.
+          if (collegato) return;
           e.preventDefault();
           setPorta(true);
         }}

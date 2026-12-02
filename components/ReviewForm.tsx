@@ -76,6 +76,8 @@ export function ReviewForm({
   // Leggo da window invece che con useSearchParams per non forzare il rendering
   // dinamico della scheda, che è servita da cache.
   const [fonte, setFonte] = useState("");
+  /** I criteri obbligatori lasciati in bianco, segnalati senza inviare nulla. */
+  const [mancanti, setMancanti] = useState<string[]>([]);
   useEffect(() => {
     const v = new URLSearchParams(window.location.search).get("via") ?? "";
     if (["qr", "wa", "mail", "link"].includes(v)) setFonte(v);
@@ -141,7 +143,14 @@ export function ReviewForm({
     const subs = (SUBPOINTS as Record<string, string[]>)[chiave];
     return (
       <div>
-        <StarRating name={chiave} label={tm(chiave)} hint={th(chiave)} />
+        <div
+          id={`criterio-${chiave}`}
+          className={`scroll-mt-24 rounded-xl transition ${
+            mancanti.includes(chiave) ? "bg-amber-50 ring-2 ring-amber-300" : ""
+          }`}
+        >
+          <StarRating name={chiave} label={tm(chiave)} hint={th(chiave)} />
+        </div>
         {subs?.length ? (
           <details className="mt-1 rounded-lg bg-sea-50/60 px-3 py-2">
             <summary className="cursor-pointer text-[11px] font-medium text-sea-600">
@@ -174,9 +183,37 @@ export function ReviewForm({
     );
   };
 
+  /**
+   * SI CONTROLLA QUI, PRIMA DI PARTIRE, e non sul server. La differenza non è
+   * di gusto: quando un'azione server torna indietro con un errore, React
+   * svuota il modulo. Chi dimenticava un criterio su dieci si ritrovava la
+   * pagina pulita e venti minuti di lavoro persi — ed è successo a Francesco
+   * la prima sera che l'ha usato sul serio. Se l'invio non parte, non c'è
+   * niente da svuotare.
+   *
+   * `onSubmit` viene eseguito prima dell'azione: con `preventDefault` l'azione
+   * non parte affatto.
+   */
+  function controllaPrimaDiInviare(e: React.FormEvent<HTMLFormElement>) {
+    const dati = new FormData(e.currentTarget);
+    const vuoti = coreKeys.filter((k) => !String(dati.get(k) ?? "").trim());
+    if (vuoti.length === 0) {
+      setMancanti([]);
+      return;
+    }
+    e.preventDefault();
+    setMancanti(vuoti);
+    // Si porta la persona sul primo criterio in bianco: un elenco di nomi in
+    // fondo alla pagina, su un modulo lungo, non serve a trovarlo.
+    document
+      .getElementById(`criterio-${vuoti[0]}`)
+      ?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
   return (
     <form
       action={formAction}
+      onSubmit={controllaPrimaDiInviare}
       className="overflow-hidden rounded-2xl border border-sea-100 bg-white shadow-sm"
     >
       <input type="hidden" name="beach_id" value={beachId} />
@@ -380,6 +417,13 @@ export function ReviewForm({
             </label>
           </div>
         </fieldset>
+
+        {mancanti.length > 0 ? (
+          <p className="rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">
+            {tr("mancanoCriteri", { n: mancanti.length })}{" "}
+            <span className="font-medium">{mancanti.map((k) => tm(k)).join(", ")}</span>
+          </p>
+        ) : null}
 
         {state.error ? (
           <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{state.error}</p>

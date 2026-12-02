@@ -238,7 +238,8 @@
     "primaTitolo": "Prima di scrivere",
     "primaSottotitolo": "Con un profilo la tua recensione pesa di più in classifica e tieni traccia dei bagni dove sei stato. Puoi anche continuare senza.",
     "dopoTitolo": "Recensione pubblicata",
-    "dopoSottotitolo": "Vuoi ritrovarla, tenere l'elenco dei bagni dove sei stato e far pesare di più le prossime? Serve mezzo minuto."
+    "dopoSottotitolo": "Vuoi ritrovarla, tenere l'elenco dei bagni dove sei stato e far pesare di più le prossime? Serve mezzo minuto.",
+    "mancanoCriteri": "{n, plural, one {Manca un criterio da valutare:} other {Mancano # criteri da valutare:}}"
   },
   "metricHints": {
     "space_privacy": "Distanza tra ombrelloni e privacy",

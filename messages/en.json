@@ -238,7 +238,8 @@
     "primaTitolo": "Before you write",
     "primaSottotitolo": "With a profile your review counts for more in the rankings and you keep track of where you've been. You can also continue without.",
     "dopoTitolo": "Review published",
-    "dopoSottotitolo": "Want to find it again, keep a list of the places you've been, and make the next ones count for more? Half a minute."
+    "dopoSottotitolo": "Want to find it again, keep a list of the places you've been, and make the next ones count for more? Half a minute.",
+    "mancanoCriteri": "{n, plural, one {One criterion still needs a rating:} other {# criteria still need a rating:}}"
   },
   "metricHints": {
     "space_privacy": "Distance between umbrellas and privacy",
