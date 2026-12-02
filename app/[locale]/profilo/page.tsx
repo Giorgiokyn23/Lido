@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { createPublicClient } from "@/lib/supabase/public";
 import { NomeProfiloForm } from "@/components/NomeProfiloForm";
 import { SoprannomeForm } from "@/components/SoprannomeForm";
+import { PasswordForm } from "@/components/PasswordForm";
 import { Amici } from "@/components/Amici";
 import { DiarioAmici } from "@/components/DiarioAmici";
 
@@ -229,6 +230,10 @@ export default async function ProfiloPage({
           </ul>
         )}
       </section>
+
+      {/* La password sta in fondo, insieme alle altre impostazioni: è una
+          comodità per chi torna, non il centro della pagina. */}
+      <PasswordForm />
 
       <NomeProfiloForm nome={nome} />
 

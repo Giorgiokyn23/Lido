@@ -507,7 +507,16 @@
     "errCodice": "Wrong or expired code. Request a new one.",
     "giaCodice": "I already have a code",
     "errLink": "That link didn't work: it may have expired, been used already, or been opened on a different device. Ask for a code and type it below — that always works.",
-    "errEmailPrima": "Enter your email address first, then the code."
+    "errEmailPrima": "Enter your email address first, then the code.",
+    "conPassword": "Email and password",
+    "conCodice": "Emailed code",
+    "introPassword": "If you've set a password, you're in straight away.",
+    "passwordPlaceholder": "Your password",
+    "entra": "Sign in",
+    "errPassword": "That email and password don't match. It may also be that you never set one: in that case, sign in with a code.",
+    "provaIlCodice": "→ Sign in with an emailed code",
+    "primaVolta": "First time? Use «Emailed code»: nothing to invent, and you can set a password later from your profile.",
+    "passwordMinima": "New passwords must be at least {n} characters."
   },
   "flag": {
     "tooltip": "Report this review as unlawful content",
@@ -1161,5 +1170,22 @@
     "tema_sport": "Sport",
     "tema_natura": "Nature",
     "tema_famiglie": "Families"
+  },
+  "password": {
+    "titolo": "Password",
+    "intro": "Set one to get back in without waiting for the emailed code.",
+    "imposta": "Set or change",
+    "regola": "At least {n} characters. A phrase you'll remember beats a complicated word.",
+    "nuova": "New password",
+    "ripeti": "Repeat it",
+    "salva": "Save",
+    "salvo": "Saving…",
+    "annulla": "Cancel",
+    "salvata": "Password saved. From now on you can sign in with email and password.",
+    "errCorta": "At least {n} characters are needed.",
+    "errDiverse": "The two passwords don't match.",
+    "errTrapelata": "This password appears in known data breaches: choose another. It's not a judgement on how complex it is — it's that someone already has it on a list.",
+    "errGenerico": "Couldn't save it. Please try again shortly.",
+    "nota": "The emailed code still works: if you ever forget the password, sign in with that and change it here. There's no separate recovery procedure, and none is needed."
   }
 }

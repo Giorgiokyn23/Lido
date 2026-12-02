@@ -507,7 +507,16 @@
     "errCodice": "Codice sbagliato o scaduto. Richiedine uno nuovo.",
     "giaCodice": "Ho già un codice da inserire",
     "errLink": "Il collegamento non ha funzionato: può essere scaduto, già usato, oppure aperto da un dispositivo diverso. Chiedi un codice e scrivilo qui sotto: funziona sempre.",
-    "errEmailPrima": "Scrivi prima il tuo indirizzo email, poi inserisci il codice."
+    "errEmailPrima": "Scrivi prima il tuo indirizzo email, poi inserisci il codice.",
+    "conPassword": "Email e password",
+    "conCodice": "Codice via email",
+    "introPassword": "Se hai impostato una password, entri subito.",
+    "passwordPlaceholder": "La tua password",
+    "entra": "Entra",
+    "errPassword": "Email o password non corrispondono. Può anche essere che tu non ne abbia mai impostata una: in quel caso entra con un codice.",
+    "provaIlCodice": "→ Entra con un codice via email",
+    "primaVolta": "È la prima volta? Usa «Codice via email»: non serve inventare niente, e la password la imposti dopo dal tuo profilo.",
+    "passwordMinima": "Le password nuove devono avere almeno {n} caratteri."
   },
   "flag": {
     "tooltip": "Segnala questa recensione come contenuto illecito",
@@ -1161,5 +1170,22 @@
     "tema_sport": "Sport",
     "tema_natura": "Natura",
     "tema_famiglie": "Famiglie"
+  },
+  "password": {
+    "titolo": "Password",
+    "intro": "Impostane una per rientrare senza aspettare il codice via email.",
+    "imposta": "Imposta o cambia",
+    "regola": "Almeno {n} caratteri. Una frase che ricordi vale più di una parola complicata.",
+    "nuova": "Nuova password",
+    "ripeti": "Ripetila",
+    "salva": "Salva",
+    "salvo": "Salvo…",
+    "annulla": "Annulla",
+    "salvata": "Password salvata. Da ora puoi entrare con email e password.",
+    "errCorta": "Servono almeno {n} caratteri.",
+    "errDiverse": "Le due password non coincidono.",
+    "errTrapelata": "Questa password compare in fughe di dati note: scegline un'altra. Non è un giudizio sulla sua complessità — è che qualcuno ce l'ha già in un elenco.",
+    "errGenerico": "Non è stato possibile salvarla. Riprova fra poco.",
+    "nota": "Il codice via email continua a funzionare: se un giorno dimentichi la password, entri con quello e la cambi da qui. Non c'è una procedura di recupero separata, e non serve."
   }
 }
