@@ -267,3 +267,96 @@ export function completezza(p: Profilo | null): { fatti: number; totale: number;
   const fatti = gruppi.filter(Boolean).length;
   return { fatti, totale: gruppi.length, pct: Math.round((fatti / gruppi.length) * 100) };
 }
+
+/* ─────────────────────────────────────────────────────────────
+ * ANIMALI
+ *
+ * «Pet friendly» da solo non dice niente a chi deve decidere. Un bagno dove
+ * il cane sta solo sulla passerella e uno dove può entrare in acqua sono due
+ * posti diversi, e chi parte con un labrador deve saperlo PRIMA di caricare
+ * la macchina. Per questo le liste sono tre e restano separate: quali
+ * animali, quali servizi, e a quali condizioni — una regola presentata come
+ * servizio inganna chi legge.
+ *
+ * La taglia è la distinzione che conta di più: moltissimi stabilimenti
+ * accettano cani piccoli e non grandi, ed è esattamente il dato che oggi si
+ * scopre solo telefonando.
+ * ───────────────────────────────────────────────────────────── */
+
+export const ANIMALI_AMMESSI = [
+  "cani_piccola_taglia",
+  "cani_media_taglia",
+  "cani_grande_taglia",
+  "gatti",
+  "altri_piccoli",
+] as const;
+
+export const ANIMALI_SERVIZI = [
+  "ciotole_acqua",
+  "doccia_per_cani",
+  "area_ombreggiata",
+  "lettino_dedicato",
+  "accesso_al_mare",
+  "area_sgambatura",
+  "sacchetti_igienici",
+  "menu_per_cani",
+  "ciotole_al_tavolo",
+  "dog_sitter",
+  "trasportino_prestito",
+] as const;
+
+export const ANIMALI_REGOLE = [
+  "guinzaglio_obbligatorio",
+  "museruola_richiesta",
+  "libretto_vaccinazioni",
+  "solo_fuori_orari_di_punta",
+  "numero_massimo_per_ombrellone",
+  "supplemento_giornaliero",
+] as const;
+
+export const ANIMALI_ZONE = [
+  "tutta_la_spiaggia",
+  "zona_dedicata",
+  "solo_passerelle",
+  "solo_bar_ristorante",
+] as const;
+
+/* ─────────────────────────────────────────────────────────────
+ * I SERVIZI CHE DIVENTANO FILTRI DI RICERCA
+ *
+ * Sono i nomi delle etichette che la vista `bagni_servizi` produce, e vanno
+ * tenuti uguali a quelli scritti lì: se qui si scrive «wi_fi» e nel database
+ * «wifi», il filtro non trova mai niente e non se ne accorge nessuno, perché
+ * zero risultati è una risposta plausibile.
+ *
+ * L'ordine è quello in cui compaiono: prima quelli che la gente cerca
+ * davvero prima di partire, poi il resto.
+ * ───────────────────────────────────────────────────────────── */
+
+export const SERVIZI_FILTRABILI = [
+  "animali_ammessi",
+  "ombra_garantita",
+  "parcheggio",
+  "bar",
+  "ristorante",
+  "docce",
+  "cabine",
+  "wifi",
+  "piscina",
+  "area_bimbi",
+  "menu_bambini",
+  "noleggio_attrezzature",
+  "campi_sportivi",
+  "animazione",
+  "pagamenti_carte",
+  "bagnino",
+  "accesso_senza_scalini",
+  "passerella_fino_al_mare",
+  "sedia_mare",
+  "bagno_accessibile",
+] as const;
+
+/** Un servizio per animali, come etichetta di filtro. */
+export function filtroAnimali(servizio: string): string {
+  return `animali_${servizio}`;
+}
