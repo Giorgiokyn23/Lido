@@ -498,7 +498,7 @@ export function ProfiloStabilimentoForm({
           <Scelta nome="animali_zona" valoriAmmessi={ANIMALI_ZONE} />
           <Caselle nome="animali_servizi" valoriAmmessi={ANIMALI_SERVIZI} prefisso="animaliServizio" />
           <Caselle nome="animali_regole" valoriAmmessi={ANIMALI_REGOLE} prefisso="animaliRegola" />
-          <Numero nome="animali_supplemento" max={100} passo={0.5} nota={t("animaliSupplementoNota")} />
+          <Numero nome="animali_supplemento" max={100} passo="0.5" nota={t("animaliSupplementoNota")} />
         </Griglia>
       </Sezione>
 
