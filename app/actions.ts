@@ -594,6 +594,24 @@ export async function salvaProfiloStabilimento(
     "matrimoni", "eventi_aziendali", "cinema", "tornei_sportivi",
     "corsi_sport", "feste_private", "mercatini", "convegni",
   ];
+  const ANIMALI_AMMESSI_OK = [
+    "cani_piccola_taglia", "cani_media_taglia", "cani_grande_taglia",
+    "gatti", "altri_piccoli",
+  ];
+  const ANIMALI_SERVIZI_OK = [
+    "ciotole_acqua", "doccia_per_cani", "area_ombreggiata", "lettino_dedicato",
+    "accesso_al_mare", "area_sgambatura", "sacchetti_igienici", "menu_per_cani",
+    "ciotole_al_tavolo", "dog_sitter", "trasportino_prestito",
+  ];
+  const ANIMALI_REGOLE_OK = [
+    "guinzaglio_obbligatorio", "museruola_richiesta", "libretto_vaccinazioni",
+    "solo_fuori_orari_di_punta", "numero_massimo_per_ombrellone",
+    "supplemento_giornaliero",
+  ];
+  const ANIMALI_ZONE_OK = [
+    "tutta_la_spiaggia", "zona_dedicata", "solo_passerelle", "solo_bar_ristorante",
+  ];
+
   const TIPI_GRUPPI_AMMESSI = [
     "croceristi", "tour_privati", "scolaresche", "centri_estivi",
     "gruppi_sportivi", "terza_eta", "aziende", "associazioni",
@@ -690,6 +708,23 @@ export async function salvaProfiloStabilimento(
       tornei_organizzati: triStato("tornei_organizzati"),
       mesi_attivita: mesiAttivita(),
       destagionalizzazione: testo("destagionalizzazione", 1000),
+      // animali
+      animali_ammessi: multi("animali_ammessi", ANIMALI_AMMESSI_OK, 5),
+      animali_servizi: multi("animali_servizi", ANIMALI_SERVIZI_OK, 11),
+      animali_regole: multi("animali_regole", ANIMALI_REGOLE_OK, 6),
+      // La zona passa dalla stessa verifica dell'elenco ammesso: il vincolo
+      // nel database la rifiuterebbe comunque, ma con un errore che il
+      // gestore non capirebbe.
+      animali_zona: (() => {
+        const v = String(formData.get("animali_zona") ?? "").trim();
+        return ANIMALI_ZONE_OK.includes(v) ? v : null;
+      })(),
+      animali_supplemento: (() => {
+        const v = String(formData.get("animali_supplemento") ?? "").replace(",", ".").trim();
+        if (!v) return null;
+        const n = Number.parseFloat(v);
+        return Number.isFinite(n) && n >= 0 && n <= 100 ? Math.round(n * 100) / 100 : null;
+      })(),
     },
     { onConflict: "beach_id" }
   );

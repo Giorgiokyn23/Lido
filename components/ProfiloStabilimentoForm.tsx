@@ -15,6 +15,10 @@ import {
   TIPI_EVENTO,
   TIPI_GRUPPI,
   SPORT,
+  ANIMALI_AMMESSI,
+  ANIMALI_SERVIZI,
+  ANIMALI_REGOLE,
+  ANIMALI_ZONE,
   MESI as MESI_ANNO,
   mancantiMinimo,
   completezza,
@@ -481,6 +485,20 @@ export function ProfiloStabilimentoForm({
           <Numero nome="eventi_capienza" max={5000} segnaposto="120" />
           <Caselle nome="tipi_evento" valoriAmmessi={TIPI_EVENTO} prefisso="evento" />
           <Caselle nome="tipi_gruppi" valoriAmmessi={TIPI_GRUPPI} prefisso="gruppo" />
+        </Griglia>
+      </Sezione>
+
+      {/* -------------------------------------------------------- animali */}
+      {/* Le tre liste restano separate — quali animali, quali servizi, a
+          quali condizioni — perché una regola presentata come servizio
+          inganna chi legge: «guinzaglio obbligatorio» non è un'offerta. */}
+      <Sezione titolo={t("sezAnimali")} intro={t("sezAnimaliIntro")}>
+        <Griglia>
+          <Caselle nome="animali_ammessi" valoriAmmessi={ANIMALI_AMMESSI} prefisso="animale" />
+          <Scelta nome="animali_zona" valoriAmmessi={ANIMALI_ZONE} />
+          <Caselle nome="animali_servizi" valoriAmmessi={ANIMALI_SERVIZI} prefisso="animaliServizio" />
+          <Caselle nome="animali_regole" valoriAmmessi={ANIMALI_REGOLE} prefisso="animaliRegola" />
+          <Numero nome="animali_supplemento" max={100} passo={0.5} nota={t("animaliSupplementoNota")} />
         </Griglia>
       </Sezione>
 
