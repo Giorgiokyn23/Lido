@@ -82,6 +82,14 @@ export type Profilo = {
   tornei_organizzati: boolean | null;
   mesi_attivita: number[] | null;
   destagionalizzazione: string | null;
+  // Animali (0098). Le liste sono tre e restano separate: quali animali,
+  // quali servizi, e a quali condizioni — una regola presentata come
+  // servizio inganna chi legge.
+  animali_ammessi: string[] | null;
+  animali_servizi: string[] | null;
+  animali_regole: string[] | null;
+  animali_zona: string | null;
+  animali_supplemento: number | null;
 };
 
 /** Le colonne da chiedere a Supabase. Derivate dal tipo: non possono divergere. */
@@ -146,6 +154,11 @@ export const COLONNE_PROFILO = [
   "tornei_organizzati",
   "mesi_attivita",
   "destagionalizzazione",
+  "animali_ammessi",
+  "animali_servizi",
+  "animali_regole",
+  "animali_zona",
+  "animali_supplemento",
 ].join(",");
 
 export const TIPI_FONDO = ["sabbia", "ghiaia", "sassi", "scogli", "misto"] as const;
@@ -263,6 +276,12 @@ export function completezza(p: Profilo | null): { fatti: number; totale: number;
       (p?.sport?.length ?? 0) > 0 ||
       (p?.mesi_attivita?.length ?? 0) > 0 ||
       pieno(p?.destagionalizzazione),
+    // Animali: basta aver dichiarato QUALCOSA, anche solo che non sono
+    // ammessi. Il silenzio su questo punto è la cosa che costringe a
+    // telefonare, ed è quella che vogliamo togliere di mezzo.
+    (p?.animali_ammessi?.length ?? 0) > 0 ||
+      (p?.animali_servizi?.length ?? 0) > 0 ||
+      pieno(p?.animali_zona),
   ];
   const fatti = gruppi.filter(Boolean).length;
   return { fatti, totale: gruppi.length, pct: Math.round((fatti / gruppi.length) * 100) };
